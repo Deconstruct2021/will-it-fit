@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulas — will-it-fit</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div>
+        <h1>Formulas</h1>
+        <p class="lede">The arithmetic behind will-it-fit. Same rules as <code>docs/formulas.md</code> in the repository. These are models of the memory, not measurements.</p>
+      </div>
+      <nav class="nav"><a href="index.html">Estimator</a></nav>
+    </div>
+  </header>
+  <article class="doc">
+    <h2>Units</h2>
+    <p>Gigabyte inputs are GiB: 1 GiB = 1024³ bytes. A report of 24576 MiB is 24 GiB. Parameter counts are decimal (<code>7b</code> = 7×10⁹, <code>123m</code> = 123×10⁶). Context uses binary k and m (<code>32k</code> = 32768, <code>1m</code> = 1048576).</p>
+    <p>VRAM and RAM are treated as fully usable. Nothing is reserved for the operating system. Unified memory adds the two figures into one pool.</p>
+
+    <h2>Weights</h2>
+    <pre>weight_bytes = parameters × bits_per_weight / 8</pre>
+    <table class="doc-table">
+      <thead><tr><th>Precision</th><th>Bits / weight</th><th>Basis</th></tr></thead>
+      <tbody>
+        <tr><td>FP32</td><td>32</td><td>4 bytes</td></tr>
+        <tr><td>FP16, BF16</td><td>16</td><td>2 bytes</td></tr>
+        <tr><td>FP8, INT8</td><td>8</td><td>1 byte, no scale metadata</td></tr>
+        <tr><td>Q8_0</td><td>8.5</td><td>34 bytes for 32 weights</td></tr>
+        <tr><td>Q6_K</td><td>6.5625</td><td>210 bytes for 256 weights</td></tr>
+        <tr><td>Q5_0</td><td>5.5</td><td>22 bytes for 32 weights</td></tr>
+        <tr><td>Q5_K_M</td><td>5.7036</td><td>llama.cpp Llama 3.1 8B table</td></tr>
+        <tr><td>Q4_K_M</td><td>4.8944</td><td>same table, the usual 4-bit file</td></tr>
+        <tr><td>Q4_K_S</td><td>4.6672</td><td>same table</td></tr>
+        <tr><td>Q4_0</td><td>4.5</td><td>18 bytes for 32 weights</td></tr>
+        <tr><td>Q3_K_M</td><td>3.9960</td><td>same table</td></tr>
+        <tr><td>Q2_K</td><td>3.1593</td><td>same table</td></tr>
+        <tr><td>IQ4_XS</td><td>4.4597</td><td>same table</td></tr>
+        <tr><td>IQ3_XXS</td><td>3.2548</td><td>same table</td></tr>
+        <tr><td>IQ2_XS</td><td>2.5882</td><td>same table</td></tr>
+      </tbody>
+    </table>
+    <p>The whole-model rates are from the Llama 3.1 8B table in llama.cpp's quantize README. Other models differ by a few percent. Block sizes for Q4_0, Q5_0, Q6_K, and Q8_0 are exact; a real file is a little larger when some tensors stay wide.</p>
+    <p>Diffusion components are summed the same way. Text encoders and the VAE can use a different precision. Mixture-of-experts weight memory counts every expert, not only the ones active on a token.</p>
+
+    <h2>KV cache</h2>
+    <pre>kv_bytes = 2 × layers × kv_heads × head_dim × context × bytes_per_element</pre>
+    <p>The 2 is K and V. The element size defaults to FP16 and does not follow the weight quant. This is the usual inference cache term.</p>
+    <p>Worked example: Llama 3.1 8B, 8192 tokens, FP16, 32 layers, 8 KV heads, head dim 128.</p>
+    <pre>2 × 32 × 8 × 128 × 8192 × 2 = 1,073,741,824 bytes = 1 GiB</pre>
+    <p>At 32768 tokens that cache is 4 GiB. Windowed presets replace <code>layers × context</code> with a sum of <code>group_layers × min(context, window)</code>. Gemma 2 splits layers between a 4096 window and an 8192 span. Phi-3 Mini 4K caps the cache at the published window of 2047. A runtime that allocates the full context anyway uses more.</p>
+    <h3>Missing architecture</h3>
+    <p>With only a parameter count, the <code>gqa8-h128</code> guess is:</p>
+    <pre>layers   = clamp(round(20 × (parameters / 1e9) ^ 0.32), 4, 256)
+kv_heads = 8
+head_dim = 128</pre>
+    <p>Half-up rounding. 27 billion parameters land on 57 layers (the raw value is about 57.42). The guess is aimed at Llama-like grouped-query models and is a poor fit for multi-head or multi-latent models.</p>
+
+    <h2>Overhead and the verdict</h2>
+    <pre>overhead_bytes = 512 MiB + 0.05 × weight_bytes</pre>
+    <p>512 MiB is 536,870,912 bytes. There is no second hidden factor.</p>
+    <ul>
+      <li><code>total &lt;= VRAM</code>: fits fully on GPU.</li>
+      <li><code>total &lt;= VRAM + RAM</code>: fits with CPU offload. Spill is <code>total − VRAM</code>.</li>
+      <li>Otherwise it will not fit. Shortfall is <code>total − VRAM − RAM</code>.</li>
+    </ul>
+    <p>The layer hint on an offload assumes the cache and the overhead stay on the GPU when they fit, and that layers weigh the same. The spill number itself is just the overflow.</p>
+
+    <h2>Diffusion activations</h2>
+    <pre>tokens = ceil(width / spatial_scale) × ceil(height / spatial_scale) × time
+activation_bytes = tokens × bytes_per_token_fp16 × (activation_bits / 16)</pre>
+    <p><code>time</code> is <code>ceil(frames / temporal_scale)</code>, or <code>1 + floor((frames − 1) / temporal_scale)</code> when causal time is set. Wan uses that second form: <code>(1 + T/4) × H/16 × W/16</code>.</p>
+    <p>The per-token constant is a calibration, not a tensor count. Reference points: Stable Diffusion 1.5 is 2 GiB at 512×512, SDXL is 2.5 GiB at 1024×1024, SD3 Medium and FLUX.1 dev are 2 GiB at 1024×1024 with scale 16, Wan 2.1 1.3B is about 4.00 GiB at 832×480×81, and Wan 2.1 14B is about 13.84 GiB at 1280×720×81. Activations stay at FP16 unless you change that dtype. A runtime that materialises the attention matrix can use much more, especially on long video.</p>
+    <p>Custom components without a constant use 256 KiB per token at FP16, and the result says so.</p>
+
+    <h2>Left out</h2>
+    <p>Batch size is 1. No speculative decoding, LoRA, vision tower, guidance doubling, multi-GPU split, or training memory. The 5% allowance is the only nod to fragmentation. State-space and multi-latent models are not in the presets. If the headroom is under 512 MiB, fragmentation can flip the verdict.</p>
+  </article>
+  <footer>
+    <div class="wrap"><p>Rough estimates only. No tracking.</p></div>
+  </footer>
+</body>
+</html>

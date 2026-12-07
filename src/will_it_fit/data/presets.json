@@ -1,0 +1,527 @@
+{
+  "version": 1,
+  "presets": [
+    {
+      "id": "llama-3.2-1b",
+      "name": "Llama 3.2 1B",
+      "kind": "llm",
+      "source": "https://huggingface.co/meta-llama/Llama-3.2-1B",
+      "params": 1235814400,
+      "params_note": "Counted from the published configuration: vocab 128256, hidden 2048, 16 layers, 32 heads, 8 KV heads, head dim 64, intermediate 8192, tied embeddings. The model card rounds this to 1B.",
+      "context_length": 131072,
+      "architecture": {
+        "layers": 16,
+        "hidden": 2048,
+        "heads": 32,
+        "kv_heads": 8,
+        "head_dim": 64
+      }
+    },
+    {
+      "id": "llama-3.2-3b",
+      "name": "Llama 3.2 3B",
+      "kind": "llm",
+      "source": "https://huggingface.co/meta-llama/Llama-3.2-3B",
+      "params": 3212749824,
+      "params_note": "Counted from the published configuration: vocab 128256, hidden 3072, 28 layers, 24 heads, 8 KV heads, head dim 128, intermediate 8192, tied embeddings. The model card rounds this to 3B.",
+      "context_length": 131072,
+      "architecture": {
+        "layers": 28,
+        "hidden": 3072,
+        "heads": 24,
+        "kv_heads": 8,
+        "head_dim": 128
+      }
+    },
+    {
+      "id": "llama-3.1-8b",
+      "name": "Llama 3.1 8B",
+      "kind": "llm",
+      "source": "https://huggingface.co/meta-llama/Llama-3.1-8B",
+      "params": 8030261248,
+      "params_note": "Counted from the published configuration: vocab 128256, hidden 4096, 32 layers, 32 heads, 8 KV heads, head dim 128, intermediate 14336, untied output head. The model card rounds this to 8B.",
+      "context_length": 131072,
+      "architecture": {
+        "layers": 32,
+        "hidden": 4096,
+        "heads": 32,
+        "kv_heads": 8,
+        "head_dim": 128
+      }
+    },
+    {
+      "id": "llama-3.1-70b",
+      "name": "Llama 3.1 70B",
+      "kind": "llm",
+      "source": "https://huggingface.co/meta-llama/Llama-3.1-70B",
+      "params": 70553706496,
+      "params_note": "Counted from the published configuration: vocab 128256, hidden 8192, 80 layers, 64 heads, 8 KV heads, head dim 128, intermediate 28672, untied output head. The model card rounds this to 70B.",
+      "context_length": 131072,
+      "architecture": {
+        "layers": 80,
+        "hidden": 8192,
+        "heads": 64,
+        "kv_heads": 8,
+        "head_dim": 128
+      }
+    },
+    {
+      "id": "llama-3.3-70b",
+      "name": "Llama 3.3 70B",
+      "kind": "llm",
+      "source": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
+      "params": 70553706496,
+      "params_note": "Same published shape as Llama 3.1 70B: vocab 128256, hidden 8192, 80 layers, 64 heads, 8 KV heads, head dim 128, intermediate 28672, untied output head.",
+      "context_length": 131072,
+      "architecture": {
+        "layers": 80,
+        "hidden": 8192,
+        "heads": 64,
+        "kv_heads": 8,
+        "head_dim": 128
+      }
+    },
+    {
+      "id": "mistral-7b-v0.3",
+      "name": "Mistral 7B v0.3",
+      "kind": "llm",
+      "source": "https://huggingface.co/mistralai/Mistral-7B-v0.3",
+      "params": 7248023552,
+      "params_note": "Counted from the published configuration: vocab 32768, hidden 4096, 32 layers, 32 heads, 8 KV heads, head dim 128, intermediate 14336, untied output head, no sliding window.",
+      "context_length": 32768,
+      "architecture": {
+        "layers": 32,
+        "hidden": 4096,
+        "heads": 32,
+        "kv_heads": 8,
+        "head_dim": 128
+      }
+    },
+    {
+      "id": "mixtral-8x7b",
+      "name": "Mixtral 8x7B",
+      "kind": "llm",
+      "source": "https://huggingface.co/mistralai/Mixtral-8x7B-v0.1",
+      "params": 46702792704,
+      "params_note": "Counted from the published configuration, including all 8 experts. Often described as 46.7B total parameters.",
+      "context_length": 32768,
+      "moe": {
+        "experts": 8,
+        "active": 2,
+        "active_params": 12879925248
+      },
+      "architecture": {
+        "layers": 32,
+        "hidden": 4096,
+        "heads": 32,
+        "kv_heads": 8,
+        "head_dim": 128
+      }
+    },
+    {
+      "id": "qwen2.5-7b",
+      "name": "Qwen2.5 7B",
+      "kind": "llm",
+      "source": "https://huggingface.co/Qwen/Qwen2.5-7B",
+      "params": 7610000000,
+      "params_note": "The model card publishes 7.61B parameters. Stored as 7.61 x 10^9.",
+      "context_length": 131072,
+      "architecture": {
+        "layers": 28,
+        "hidden": 3584,
+        "heads": 28,
+        "kv_heads": 4,
+        "head_dim": 128
+      }
+    },
+    {
+      "id": "qwen2.5-14b",
+      "name": "Qwen2.5 14B",
+      "kind": "llm",
+      "source": "https://huggingface.co/Qwen/Qwen2.5-14B",
+      "params": 14700000000,
+      "params_note": "The model card publishes 14.7B parameters. Stored as 14.7 x 10^9.",
+      "context_length": 131072,
+      "architecture": {
+        "layers": 48,
+        "hidden": 5120,
+        "heads": 40,
+        "kv_heads": 8,
+        "head_dim": 128
+      }
+    },
+    {
+      "id": "qwen2.5-32b",
+      "name": "Qwen2.5 32B",
+      "kind": "llm",
+      "source": "https://huggingface.co/Qwen/Qwen2.5-32B",
+      "params": 32500000000,
+      "params_note": "The model card publishes 32.5B parameters. Stored as 32.5 x 10^9.",
+      "context_length": 131072,
+      "architecture": {
+        "layers": 64,
+        "hidden": 5120,
+        "heads": 40,
+        "kv_heads": 8,
+        "head_dim": 128
+      }
+    },
+    {
+      "id": "qwen2.5-72b",
+      "name": "Qwen2.5 72B",
+      "kind": "llm",
+      "source": "https://huggingface.co/Qwen/Qwen2.5-72B",
+      "params": 72700000000,
+      "params_note": "The model card publishes 72.7B parameters. Stored as 72.7 x 10^9.",
+      "context_length": 131072,
+      "architecture": {
+        "layers": 80,
+        "hidden": 8192,
+        "heads": 64,
+        "kv_heads": 8,
+        "head_dim": 128
+      }
+    },
+    {
+      "id": "gemma-2-2b",
+      "name": "Gemma 2 2B",
+      "kind": "llm",
+      "source": "https://arxiv.org/abs/2408.00118",
+      "params": 2614636800,
+      "params_note": "Gemma 2 paper Table 2: 590,118,912 embedding parameters plus 2,024,517,888 non-embedding parameters. Half the layers use a 4096-token window and half use an 8192-token span.",
+      "context_length": 8192,
+      "architecture": {
+        "layers": 26,
+        "hidden": 2304,
+        "heads": 8,
+        "kv_heads": 4,
+        "head_dim": 256,
+        "kv_groups": [
+          {"layers": 13, "window": 4096},
+          {"layers": 13, "window": 8192}
+        ]
+      }
+    },
+    {
+      "id": "gemma-2-9b",
+      "name": "Gemma 2 9B",
+      "kind": "llm",
+      "source": "https://arxiv.org/abs/2408.00118",
+      "params": 9242164736,
+      "params_note": "Gemma 2 paper Table 2: 917,962,752 embedding parameters plus 8,324,201,984 non-embedding parameters. Half the layers use a 4096-token window and half use an 8192-token span.",
+      "context_length": 8192,
+      "architecture": {
+        "layers": 42,
+        "hidden": 3584,
+        "heads": 16,
+        "kv_heads": 8,
+        "head_dim": 256,
+        "kv_groups": [
+          {"layers": 21, "window": 4096},
+          {"layers": 21, "window": 8192}
+        ]
+      }
+    },
+    {
+      "id": "gemma-2-27b",
+      "name": "Gemma 2 27B",
+      "kind": "llm",
+      "source": "https://arxiv.org/abs/2408.00118",
+      "params": 27227718144,
+      "params_note": "Gemma 2 paper Table 2: 1,180,237,824 embedding parameters plus 26,047,480,320 non-embedding parameters. Half the layers use a 4096-token window and half use an 8192-token span.",
+      "context_length": 8192,
+      "architecture": {
+        "layers": 46,
+        "hidden": 4608,
+        "heads": 32,
+        "kv_heads": 16,
+        "head_dim": 128,
+        "kv_groups": [
+          {"layers": 23, "window": 4096},
+          {"layers": 23, "window": 8192}
+        ]
+      }
+    },
+    {
+      "id": "phi-3-mini-4k",
+      "name": "Phi-3 Mini 4K",
+      "kind": "llm",
+      "source": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct",
+      "params": 3821079552,
+      "params_note": "Counted from the published configuration: vocab 32064, hidden 3072, 32 layers, 32 heads, 32 KV heads, head dim 96, intermediate 8192, untied output head. The model card rounds this to 3.8B. The published config sets sliding_window to 2047.",
+      "context_length": 4096,
+      "architecture": {
+        "layers": 32,
+        "hidden": 3072,
+        "heads": 32,
+        "kv_heads": 32,
+        "head_dim": 96,
+        "kv_groups": [
+          {"layers": 32, "window": 2047}
+        ]
+      }
+    },
+    {
+      "id": "sd-1-5",
+      "name": "Stable Diffusion 1.5",
+      "kind": "diffusion",
+      "task": "image",
+      "source": "https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5",
+      "components": [
+        {
+          "name": "unet",
+          "label": "UNet",
+          "role": "denoiser",
+          "params": 860000000,
+          "note": "SDXL paper Table 1 lists 860M UNet parameters for SD 1.4/1.5."
+        },
+        {
+          "name": "clip_l",
+          "label": "CLIP-L",
+          "role": "text",
+          "params": 123000000,
+          "note": "CLIP ViT-L text encoder, about 123 million."
+        },
+        {
+          "name": "vae",
+          "label": "VAE",
+          "role": "vae",
+          "params": 84000000,
+          "note": "About 84 million. Not part of the 860M UNet figure."
+        }
+      ],
+      "defaults": {"width": 512, "height": 512, "frames": 1},
+      "activation": {
+        "spatial_scale": 8,
+        "temporal_scale": 1,
+        "causal_time": false,
+        "bytes_per_token_fp16": 524288,
+        "calibration": "Activation constant chosen so a 512x512 image is 2 GiB at FP16. That is a calibration target, not a measurement."
+      }
+    },
+    {
+      "id": "sdxl-base",
+      "name": "Stable Diffusion XL Base",
+      "kind": "diffusion",
+      "task": "image",
+      "source": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+      "components": [
+        {
+          "name": "unet",
+          "label": "UNet",
+          "role": "denoiser",
+          "params": 2600000000,
+          "note": "SDXL paper Table 1: 2.6B UNet parameters."
+        },
+        {
+          "name": "clip_l",
+          "label": "CLIP-L",
+          "role": "text",
+          "params": 123000000,
+          "note": "CLIP ViT-L text encoder, about 123 million."
+        },
+        {
+          "name": "openclip_g",
+          "label": "OpenCLIP-G",
+          "role": "text",
+          "params": 694000000,
+          "note": "OpenCLIP ViT-bigG, about 694 million. With CLIP-L this matches the paper's 817M text-encoder total."
+        },
+        {
+          "name": "vae",
+          "label": "VAE",
+          "role": "vae",
+          "params": 84000000,
+          "note": "About 84 million. The paper's 2.6B figure is the UNet only."
+        }
+      ],
+      "defaults": {"width": 1024, "height": 1024, "frames": 1},
+      "activation": {
+        "spatial_scale": 8,
+        "temporal_scale": 1,
+        "causal_time": false,
+        "bytes_per_token_fp16": 163840,
+        "calibration": "Activation constant chosen so a 1024x1024 image is 2.5 GiB at FP16. That is a calibration target, not a measurement."
+      }
+    },
+    {
+      "id": "sd3-medium",
+      "name": "Stable Diffusion 3 Medium",
+      "kind": "diffusion",
+      "task": "image",
+      "source": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
+      "components": [
+        {
+          "name": "mmdit",
+          "label": "MMDiT",
+          "role": "denoiser",
+          "params": 2000000000,
+          "note": "The Stable Diffusion 3 release describes the Medium denoiser as a 2B model."
+        },
+        {
+          "name": "clip_l",
+          "label": "CLIP-L",
+          "role": "text",
+          "params": 123000000,
+          "note": "CLIP ViT-L text encoder, about 123 million."
+        },
+        {
+          "name": "openclip_g",
+          "label": "OpenCLIP-G",
+          "role": "text",
+          "params": 694000000,
+          "note": "OpenCLIP ViT-bigG, about 694 million."
+        },
+        {
+          "name": "t5_xxl_encoder",
+          "label": "T5-XXL encoder",
+          "role": "text",
+          "params": 4760000000,
+          "approximate": true,
+          "note": "Encoder half of T5 v1.1 XXL, about 4.76 billion. The decoder is not loaded."
+        },
+        {
+          "name": "vae",
+          "label": "VAE",
+          "role": "vae",
+          "params": 84000000,
+          "approximate": true,
+          "note": "16-channel autoencoder, about 84 million. The integer is approximate."
+        }
+      ],
+      "defaults": {"width": 1024, "height": 1024, "frames": 1},
+      "activation": {
+        "spatial_scale": 16,
+        "temporal_scale": 1,
+        "causal_time": false,
+        "bytes_per_token_fp16": 524288,
+        "calibration": "Tokens use a spatial scale of 16 (VAE factor 8 and a 2x2 patch). The constant is chosen so 1024x1024 is 2 GiB of activations at FP16."
+      }
+    },
+    {
+      "id": "flux-1-dev",
+      "name": "FLUX.1 dev",
+      "kind": "diffusion",
+      "task": "image",
+      "source": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+      "components": [
+        {
+          "name": "transformer",
+          "label": "Transformer",
+          "role": "denoiser",
+          "params": 12000000000,
+          "note": "The model card describes a 12 billion parameter rectified-flow transformer. CLIP and T5 are extra and are counted below."
+        },
+        {
+          "name": "clip_l",
+          "label": "CLIP-L",
+          "role": "text",
+          "params": 123000000,
+          "note": "CLIP ViT-L text encoder, about 123 million."
+        },
+        {
+          "name": "t5_xxl_encoder",
+          "label": "T5-XXL encoder",
+          "role": "text",
+          "params": 4760000000,
+          "approximate": true,
+          "note": "Encoder half of T5 v1.1 XXL, about 4.76 billion. The decoder is not loaded. The card's 12B figure does not include it."
+        },
+        {
+          "name": "vae",
+          "label": "VAE",
+          "role": "vae",
+          "params": 84000000,
+          "approximate": true,
+          "note": "16-channel FLUX VAE, about 84 million."
+        }
+      ],
+      "defaults": {"width": 1024, "height": 1024, "frames": 1},
+      "activation": {
+        "spatial_scale": 16,
+        "temporal_scale": 1,
+        "causal_time": false,
+        "bytes_per_token_fp16": 524288,
+        "calibration": "Tokens use a spatial scale of 16 (VAE factor 8 and 2x2 packing). The constant is chosen so 1024x1024 is 2 GiB of activations at FP16."
+      }
+    },
+    {
+      "id": "wan2.1-t2v-1.3b",
+      "name": "Wan 2.1 T2V 1.3B",
+      "kind": "diffusion",
+      "task": "video",
+      "source": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+      "components": [
+        {
+          "name": "dit",
+          "label": "DiT",
+          "role": "denoiser",
+          "params": 1300000000,
+          "note": "Wan paper: the 1.3B text-to-video diffusion transformer."
+        },
+        {
+          "name": "umt5_xxl_encoder",
+          "label": "umT5-XXL encoder",
+          "role": "text",
+          "params": 5680000000,
+          "approximate": true,
+          "note": "The Wan paper uses umT5 and does not print this integer. 5.68 billion is the encoder-only size implied by the public umT5-XXL shape (24 layers, width 4096, MLP 10240, vocab 256384)."
+        },
+        {
+          "name": "vae",
+          "label": "Wan-VAE",
+          "role": "vae",
+          "params": 127000000,
+          "note": "Wan paper: Wan-VAE is 127 million parameters."
+        }
+      ],
+      "defaults": {"width": 832, "height": 480, "frames": 81},
+      "activation": {
+        "spatial_scale": 16,
+        "temporal_scale": 4,
+        "causal_time": true,
+        "bytes_per_token_fp16": 131072,
+        "calibration": "Spatial scale 16 and causal time compression 4 follow the Wan paper (latent length (1 + T/4) x H/16 x W/16). The per-token constant makes 832x480x81 frames about 4.00 GiB of activations at FP16."
+      }
+    },
+    {
+      "id": "wan2.1-t2v-14b",
+      "name": "Wan 2.1 T2V 14B",
+      "kind": "diffusion",
+      "task": "video",
+      "source": "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B",
+      "components": [
+        {
+          "name": "dit",
+          "label": "DiT",
+          "role": "denoiser",
+          "params": 14000000000,
+          "note": "Wan paper: the 14B text-to-video diffusion transformer."
+        },
+        {
+          "name": "umt5_xxl_encoder",
+          "label": "umT5-XXL encoder",
+          "role": "text",
+          "params": 5680000000,
+          "approximate": true,
+          "note": "The Wan paper uses umT5 and does not print this integer. 5.68 billion is the encoder-only size implied by the public umT5-XXL shape (24 layers, width 4096, MLP 10240, vocab 256384)."
+        },
+        {
+          "name": "vae",
+          "label": "Wan-VAE",
+          "role": "vae",
+          "params": 127000000,
+          "note": "Wan paper: Wan-VAE is 127 million parameters."
+        }
+      ],
+      "defaults": {"width": 1280, "height": 720, "frames": 81},
+      "activation": {
+        "spatial_scale": 16,
+        "temporal_scale": 4,
+        "causal_time": true,
+        "bytes_per_token_fp16": 196608,
+        "calibration": "Same token layout as the 1.3B preset. The per-token constant is larger because the 14B denoiser is wider, and it makes 1280x720x81 frames about 13.84 GiB of activations at FP16."
+      }
+    }
+  ]
+}
