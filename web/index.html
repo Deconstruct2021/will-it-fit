@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>will-it-fit</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <meta name="description" content="A rough estimate of whether a local AI model fits in your GPU and system memory.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <div>
+        <h1>will-it-fit</h1>
+        <p class="lede">A rough check of whether a language model or a diffusion model fits in GPU memory, with CPU offload, or not at all. Nothing here is a measurement.</p>
+      </div>
+      <nav class="nav">
+        <a href="formulas.html">Formulas</a>
+        <a href="https://github.com/Deconstruct2021/will-it-fit">Source</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <form id="fit-form" class="card">
+      <fieldset>
+        <legend>Model</legend>
+        <div class="choices">
+          <label><input type="radio" name="kind" value="llm" checked> Language model</label>
+          <label><input type="radio" name="kind" value="diffusion"> Image or video</label>
+        </div>
+        <label class="field" for="preset">Preset
+          <select id="preset" name="preset">
+            <option value="">Custom numbers</option>
+          </select>
+        </label>
+        <p id="preset-note" class="note">Enter your own counts, or pick a preset once the list loads.</p>
+        <div id="llm-custom">
+          <label class="field" for="params">Parameters
+            <input id="params" name="params" value="27b" autocomplete="off" spellcheck="false">
+          </label>
+          <details>
+            <summary>Architecture, if you know it</summary>
+            <div class="grid-2">
+              <label class="field" for="layers">Layers<input id="layers" inputmode="numeric"></label>
+              <label class="field" for="hidden">Hidden size<input id="hidden" inputmode="numeric"></label>
+              <label class="field" for="heads">Query heads<input id="heads" inputmode="numeric"></label>
+              <label class="field" for="kv-heads">KV heads<input id="kv-heads" inputmode="numeric"></label>
+              <label class="field" for="head-dim">Head dim<input id="head-dim" inputmode="numeric"></label>
+            </div>
+          </details>
+        </div>
+        <div id="diffusion-custom" hidden>
+          <div id="components"></div>
+          <button class="secondary" id="add-component" type="button">Add component</button>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Precision</legend>
+        <label class="field" for="precision">Weights
+          <select id="precision" name="precision"></select>
+        </label>
+        <div id="llm-precision">
+          <label class="field" for="kv-precision">KV cache
+            <select id="kv-precision" name="kv-precision"></select>
+          </label>
+        </div>
+        <div id="diffusion-precision" hidden>
+          <div class="grid-2">
+            <label class="field" for="text-precision">Text encoders
+              <select id="text-precision"></select>
+            </label>
+            <label class="field" for="vae-precision">VAE
+              <select id="vae-precision"></select>
+            </label>
+          </div>
+          <label class="field" for="activation-precision">Activations
+            <select id="activation-precision"></select>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Your memory</legend>
+        <div class="grid-2">
+          <label class="field" for="vram">GPU VRAM, GiB
+            <input id="vram" type="number" min="0" step="any" value="24">
+          </label>
+          <label class="field" for="ram">System RAM, GiB
+            <input id="ram" type="number" min="0" step="any" value="64">
+          </label>
+        </div>
+        <label class="check"><input id="unified" type="checkbox"> Unified memory, one shared pool</label>
+        <p class="note">Enter memory you can actually give the model. These fields do not subtract the operating system. A tool that reports 24576 MiB is 24 GiB.</p>
+      </fieldset>
+      <fieldset id="llm-shape">
+        <legend>Context</legend>
+        <label class="field" for="context">Tokens
+          <input id="context" value="32k" autocomplete="off" spellcheck="false">
+        </label>
+      </fieldset>
+      <fieldset id="diffusion-shape" hidden>
+        <legend>Canvas</legend>
+        <div class="grid-3">
+          <label class="field" for="width">Width<input id="width" type="number" min="1" step="1" value="1024"></label>
+          <label class="field" for="height">Height<input id="height" type="number" min="1" step="1" value="1024"></label>
+          <label class="field" for="frames">Frames<input id="frames" type="number" min="1" step="1" value="1"></label>
+        </div>
+      </fieldset>
+      <button type="submit">Estimate</button>
+    </form>
+    <section id="result" class="card" aria-live="polite">
+      <p>Loading the example: a 27B model in BF16 on a 24 GiB GPU with 64 GiB RAM.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <p>will-it-fit 0.1 is a rough community estimate. It does not call a server, and this page does not track you. MIT license.</p>
+    </div>
+  </footer>
+  <noscript><p class="wrap">This page needs JavaScript to run the estimate. It still does not contact a server.</p></noscript>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
