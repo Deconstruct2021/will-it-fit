@@ -127,7 +127,7 @@ That address is a placeholder until Pages is turned on. To preview locally:
 python -m http.server -d web
 ```
 
-Opening `index.html` as a file will not load `presets.json`. Custom numbers still work if you serve the folder.
+Opening `web/index.html` from `file://` leaves the preset list empty; use the live site or a local HTTP server.
 
 ### Enable GitHub Pages
 
